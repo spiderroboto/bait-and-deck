@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://etaq2v013pmm"
+path="res://.godot/imported/morring dock.mp3-736b4cb6178cc724aedbd301ce045e73.mp3str"
+
+[deps]
+
+source_file="res://assets/music/morring dock.mp3"
+dest_files=["res://.godot/imported/morring dock.mp3-736b4cb6178cc724aedbd301ce045e73.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

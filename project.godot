@@ -1,0 +1,49 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
+[application]
+
+config/name="bait and deck"
+run/main_scene="uid://bgeura5jblyd3"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+config/icon="res://main/icon.svg"
+
+[autoload]
+
+Constants="*res://scripts/systems/Constants.gd"
+EventBus="*res://scripts/systems/EventBus.gd"
+Global="*res://scripts/managers/Global.gd"
+AudioManager="*res://scripts/systems/AudioManager.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+
+[editor]
+
+version_control/autoload_on_startup=true
+
+[global_group]
+
+hook=""
+dock=""
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/size/viewport_height=1080
+textures/size/viewport_width=1920

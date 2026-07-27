@@ -1,0 +1,77 @@
+[gd_scene load_steps=4 format=3 uid="uid://bgeura5jblyd3"]
+
+[ext_resource type="Script" uid="uid://deriju2ox632l" path="res://scripts/ui/title.gd" id="1_5vtrw"]
+[ext_resource type="PackedScene" uid="uid://cjyoo68b6wbku" path="res://scenes/ui/settings.tscn" id="2_ds13r"]
+[ext_resource type="AudioStream" uid="uid://kxrkipv4fa36" path="res://assets/music/tittle dock.mp3" id="3_gl121"]
+
+[node name="Title" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5vtrw")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 1, 1, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 340.0
+offset_right = 1252.0
+offset_bottom = 840.0
+
+[node name="Title" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 85
+text = "bait and deck"
+
+[node name="Start" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 85
+text = "Start"
+
+[node name="Settings" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 85
+text = "Settings"
+
+[node name="Quit" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 85
+text = "Quit
+"
+
+[node name="Settings2" parent="." instance=ExtResource("2_ds13r")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_top = 340.0
+offset_right = 552.0
+offset_bottom = 340.0
+grow_horizontal = 1
+grow_vertical = 1
+mouse_filter = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_gl121")
+volume_db = -11.0
+autoplay = true
+playback_type = 1
+parameters/looping = true
+
+[connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="draw" from="Settings2" to="." method="_on_settings_2_draw"]
+[connection signal="hidden" from="Settings2" to="." method="_on_settings_2_hidden"]

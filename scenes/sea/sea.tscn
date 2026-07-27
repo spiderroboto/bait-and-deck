@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://bbjdrljmwe0gx"]
+
+[ext_resource type="AudioStream" uid="uid://ck26uhm4bhjyk" path="res://assets/music/occen bock.mp3" id="1_r5yvy"]
+[ext_resource type="PackedScene" uid="uid://tbiqwi0q3ers" path="res://scenes/entitys/hook.tscn" id="2_54rwo"]
+[ext_resource type="PackedScene" uid="uid://bdnqngp7mqlj3" path="res://scenes/entitys/fish.tscn" id="3_0bdoy"]
+[ext_resource type="Script" path="res://scripts/entities/sea.gd" id="4_sea"]
+
+[node name="sea" type="Node2D"]
+script = ExtResource("4_sea")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_r5yvy")
+volume_db = -11.0
+autoplay = true
+playback_type = 1
+parameters/looping = true
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0.64705884, 1, 1)
+
+[node name="hook" parent="." instance=ExtResource("2_54rwo")]
+texture_filter = 1
+position = Vector2(1024, 104)
+scale = Vector2(4, 4)

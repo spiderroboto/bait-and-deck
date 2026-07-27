@@ -1,0 +1,73 @@
+[gd_scene load_steps=2 format=3 uid="uid://cjyoo68b6wbku"]
+
+[sub_resource type="GDScript" id="GDScript_ns5w4"]
+script/source = "extends Control
+
+@onready var settings_menu = $VBoxContainer
+
+func _on_back_pressed() -> void:
+	if settings_menu:
+		settings_menu.hide()
+	else:
+		get_tree().change_scene_to_file(\"res://scenes/title/title.tscn\")
+
+
+func _on_h_slider_value_changed(value: float) -> void:
+	var bus = AudioServer.get_bus_index(\"Master\")
+
+	if value <= 0:
+		AudioServer.set_bus_volume_db(bus, -80)
+	else:
+		AudioServer.set_bus_volume_db(bus, linear_to_db(value))
+"
+
+[node name="SettingsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_ns5w4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 35.0
+offset_right = 69.0
+offset_bottom = 97.0
+scale = Vector2(4, 4)
+
+[node name="Settings Title" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Settings"
+
+[node name="volume" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Volume"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/volume"]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 13.75
+offset_right = 157.5
+offset_bottom = 36.75
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="back" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "back"
+
+[connection signal="value_changed" from="VBoxContainer/volume/HSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="pressed" from="VBoxContainer/back" to="." method="_on_back_pressed"]
